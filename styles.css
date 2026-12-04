@@ -4506,3 +4506,9 @@ button.intel-tool-card{cursor:pointer}
     min-height:42px!important;
   }
 }
+
+/* v5.8 launch candidate */
+.services-page .services-hero p{color:#b5a078!important}
+.lead-status{font-size:14px;line-height:1.5;color:inherit;margin:12px 0;overflow-wrap:anywhere}
+.lead-status.lead-error{color:#b42318}
+.lead-verification{max-width:100%;margin:10px 0}

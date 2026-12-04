@@ -56,7 +56,7 @@
 </div>
 <div class="schedule-action">
 <button class="schedule-submit" disabled="" form="consultation-form" id="schedule-submit" type="submit">Complete the form to continue</button>
-<p class="schedule-privacy">We respect your privacy. Your information will never be shared.</p>
+<p class="schedule-privacy">We respect your privacy. We use your information to respond to your request and provide the updates you select.</p>
 </div>
 </section>
 </main>
@@ -71,7 +71,7 @@
 <p class="community-intro">Receive market intelligence, new listings, development updates, and investment opportunities across North Texas commercial real estate.</p>
 <form class="community-form" id="community-form">
 <div class="community-two-col">
-<label>Name <span aria-hidden="true">*</span><input autocomplete="name" name="name" placeholder="Enter your name" required="" type="text"/></label>
+<label>First name *<input name="first_name" autocomplete="given-name" required></label><label>Last name *<input name="last_name" autocomplete="family-name" required></label>
 <label>Email <span aria-hidden="true">*</span><input autocomplete="email" name="email" placeholder="Enter your email" required="" type="email"/></label>
 </div>
 <label>Phone <span class="optional">(Optional)</span><input autocomplete="tel" name="phone" placeholder="Enter your phone number" type="tel"/></label>
@@ -120,8 +120,8 @@
 </div>
 <p class="community-tailor">We’d like to tailor the information you receive. Additional fields appear only when relevant.</p>
 <label class="community-checkbox"><input name="opportunities" type="checkbox" value="Yes"/><span>I’d also like to receive new listings and investment opportunities.</span></label>
-<button class="community-submit" type="submit">Join the Community</button>
-<p class="community-privacy">We respect your privacy. Your information will never be shared.</p>
+<label class="community-checkbox"><input type="checkbox" name="community_consent" required><span>I agree to receive Latitude Stone community updates by email.</span></label><button class="community-submit" type="submit">Join the Community</button>
+<p class="community-privacy">We respect your privacy. We use your information to respond to your request and provide the updates you select.</p>
 </form>
 </div>
 <aside aria-label="Dallas skyline at night" class="community-image-panel">
@@ -134,6 +134,6 @@
 </div>
 </aside>
 </section>
-</div><script src="script.js"></script>
+</div><script src="lead-intake.js"></script><script src="script.js"></script>
 </body>
 </html>

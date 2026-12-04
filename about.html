@@ -77,11 +77,11 @@
 <p class="about-careers-lead">Build something with us.</p>
 <p>Latitude Stone is a place for people who want to do excellent work, develop lasting client relationships, and grow with the firm. As we expand, we are interested in meeting commercial real estate professionals who value initiative, collaboration, and a client-first approach.</p>
 <p>We are committed to helping our people grow through hands-on training, ongoing coaching, and support designed to develop their careers over time. Just as important, we want Latitude Stone to be a place where people enjoy the work, the people around them, and what they are creating together.</p>
-<a class="about-careers-link careers-link-desktop" href="mailto:Info@LatitudeStoneRealEstate.com?subject=Careers%20at%20Latitude%20Stone">Explore a career with us <span>→</span></a>
+<a class="about-careers-link careers-link-desktop" href="mailto:Info@latitudestonegroup.com?subject=Careers%20at%20Latitude%20Stone">Explore a career with us <span>→</span></a>
 </div>
 <div class="about-careers-statement reveal">
 <p>We are a culture focused on potential, opportunity, and a long-term commitment to our people.</p>
-<a class="about-careers-link careers-link-mobile" href="mailto:Info@LatitudeStoneRealEstate.com?subject=Careers%20at%20Latitude%20Stone">Explore a career with us <span>→</span></a>
+<a class="about-careers-link careers-link-mobile" href="mailto:Info@latitudestonegroup.com?subject=Careers%20at%20Latitude%20Stone">Explore a career with us <span>→</span></a>
 </div>
 </section>
 <section class="about-cta">
@@ -97,7 +97,7 @@
 <footer>
 <div class="footer-grid">
 <div class="footer-brand"><strong>LATITUDE STONE</strong><span>REAL ESTATE GROUP</span><p>Boutique commercial real estate advisory and brokerage services throughout North Texas.</p></div>
-<div><b>Company</b><a href="about.html">About</a><a href="#leadership">Our leadership</a><a href="#careers">Careers</a><a href="mailto:Info@LatitudeStoneRealEstate.com">Contact</a></div>
+<div><b>Company</b><a href="about.html">About</a><a href="#leadership">Our leadership</a><a href="#careers">Careers</a><a href="mailto:Info@latitudestonegroup.com">Contact</a></div>
 <div><b><a class="footer-heading-link" href="services.html">What we do</a></b><a href="services.html#advisory">Advisory services</a><a href="services.html#investment-sales">Investment sales</a><a href="services.html#property-disposition">Property disposition</a><a href="services.html#tenant-representation">Tenant representation</a><a href="services.html#property-management">Property &amp; asset management</a></div>
 <div><b>Resources</b><a href="index.html#market">Our market</a><a href="insights.html">Market intelligence</a><a aria-controls="community-modal" aria-haspopup="dialog" class="community-trigger footer-community-trigger" href="#community-modal">Join our community</a></div>
 </div>
@@ -113,7 +113,7 @@
 <p class="community-intro">Receive market intelligence, new listings, development updates, and investment opportunities across North Texas commercial real estate.</p>
 <form class="community-form" id="community-form">
 <div class="community-two-col">
-<label>Name <span aria-hidden="true">*</span><input autocomplete="name" name="name" placeholder="Enter your name" required="" type="text"/></label>
+<label>First name *<input name="first_name" autocomplete="given-name" required></label><label>Last name *<input name="last_name" autocomplete="family-name" required></label>
 <label>Email <span aria-hidden="true">*</span><input autocomplete="email" name="email" placeholder="Enter your email" required="" type="email"/></label>
 </div>
 <label>Phone <span class="optional">(Optional)</span><input autocomplete="tel" name="phone" placeholder="Enter your phone number" type="tel"/></label>
@@ -162,8 +162,8 @@
 </div>
 <p class="community-tailor">We’d like to tailor the information you receive. Additional fields appear only when relevant.</p>
 <label class="community-checkbox"><input name="opportunities" type="checkbox" value="Yes"/><span>I’d also like to receive new listings and investment opportunities.</span></label>
-<button class="community-submit" type="submit">Join the Community</button>
-<p class="community-privacy">We respect your privacy. Your information will never be shared.</p>
+<label class="community-checkbox"><input type="checkbox" name="community_consent" required><span>I agree to receive Latitude Stone community updates by email.</span></label><button class="community-submit" type="submit">Join the Community</button>
+<p class="community-privacy">We respect your privacy. We use your information to respond to your request and provide the updates you select.</p>
 </form>
 </div>
 <aside aria-label="Dallas skyline at night" class="community-image-panel">
@@ -176,6 +176,6 @@
 </div>
 </aside>
 </section>
-</div><script src="script.js"></script>
+</div><script src="lead-intake.js"></script><script src="script.js"></script>
 </body>
 </html>

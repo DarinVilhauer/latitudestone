@@ -60,7 +60,7 @@ function openCommunityModal(){
   communityModal.classList.add('open');
   communityModal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');
-  setTimeout(()=>communityModal.querySelector('input[name="name"]')?.focus(),0);
+  setTimeout(()=>communityModal.querySelector('input[name="first_name"]')?.focus(),0);
 }
 function closeCommunityModal(){
   if(!communityModal)return;
@@ -78,14 +78,8 @@ roleInputs.forEach(input=>input.addEventListener('change',()=>{
 communityForm?.addEventListener('submit',event=>{
   event.preventDefault();
   if(!communityForm.reportValidity())return;
-  const data=new FormData(communityForm);
-  const lines=[];
-  for(const [key,value] of data.entries())if(String(value).trim())lines.push(`${key.replaceAll('_',' ')}: ${value}`);
-  const subject=encodeURIComponent('Latitude Stone CRE Community Signup');
-  const body=encodeURIComponent(lines.join('\n'));
-  window.location.href=`mailto:info@latitudestonerealestate.com?subject=${subject}&body=${body}`;
+  submitLead(communityForm,'community');
 });
-
 
 // Schedule consultation page calendar and submission
 const scheduleForm=document.querySelector('#consultation-form');
@@ -97,7 +91,8 @@ const consultationTime=document.querySelector('#consultation-time');
 const scheduleSubmit=document.querySelector('#schedule-submit');
 
 if(scheduleForm&&calendarDays){
-  let viewDate=new Date(2026,7,1);
+  const today=new Date(); today.setHours(0,0,0,0);
+  let viewDate=new Date(today.getFullYear(),today.getMonth(),1);
   let selectedDate=null;
 
   const requiredFormComplete=()=>{
@@ -121,7 +116,7 @@ if(scheduleForm&&calendarDays){
       scheduleSubmit.textContent='Select a date & time';
       scheduleSubmit.disabled=true;
     }else{
-      scheduleSubmit.textContent='Schedule My Consultation';
+      scheduleSubmit.textContent='Request My Consultation';
       scheduleSubmit.disabled=false;
     }
   };
@@ -138,7 +133,7 @@ if(scheduleForm&&calendarDays){
     }
     for(let d=1;d<=total;d++){
       const b=document.createElement('button');
-      b.type='button';b.textContent=d;
+      b.type='button';b.textContent=d; b.disabled=new Date(y,m,d)<today;
       b.addEventListener('click',()=>{
         selectedDate=new Date(y,m,d);
         document.querySelectorAll('#calendar-days button').forEach(x=>x.classList.remove('selected'));
@@ -178,12 +173,7 @@ if(scheduleForm&&calendarDays){
       alert('Please select a date and time.');
       return;
     }
-    const data=new FormData(scheduleForm);
-    const lines=[];
-    for(const [k,v] of data.entries()){
-      if(String(v).trim())lines.push(`${k.replaceAll('_',' ')}: ${v}`);
-    }
-    window.location.href=`mailto:info@latitudestonerealestate.com?subject=${encodeURIComponent('Consultation Request')}&body=${encodeURIComponent(lines.join('\n'))}`;
+    submitLead(scheduleForm,'consultation',{},scheduleSubmit);
   });
 
   renderCalendar();
@@ -205,9 +195,8 @@ if(document.body.classList.contains('services-page')){
     if(reduceMotion){
       advisory.classList.add('visible');
     }else{
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        window.setTimeout(()=>advisory.classList.add('visible'),550);
-      }));
+      const revealOnScroll=()=>{if(window.scrollY>0){observer.observe(advisory);window.removeEventListener('scroll',revealOnScroll);}};
+      window.addEventListener('scroll',revealOnScroll,{passive:true});revealOnScroll();
     }
   }
 }
@@ -230,8 +219,11 @@ if(document.body.classList.contains('services-page')){
   };
   const formatMoneyInput=el=>{
     if(!el) return;
+    const pos=el.selectionStart??el.value.length;
+    const left=el.value.slice(0,pos).replace(/\D/g,'').length;
     const digits=el.value.replace(/\D/g,'');
-    el.value=digits ? Number(digits).toLocaleString('en-US') : '';
+    el.value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    let caret=0,count=0;while(caret<el.value.length&&count<left){if(/\d/.test(el.value[caret]))count++;caret++;}el.setSelectionRange(caret,caret);
   };
   const bindMoneyInput=el=>{
     if(!el) return;
@@ -463,16 +455,9 @@ if(document.body.classList.contains('services-page')){
   document.querySelector('.valuation-lead-trigger')?.addEventListener('click',openValuation);
   document.querySelectorAll('[data-valuation-close]').forEach(el=>el.addEventListener('click',closeValuation));
 
-  // Modal submission prototypes
   [$('investment-review-form'),$('valuation-review-form')].forEach(formEl=>{
-    formEl?.addEventListener('submit',e=>{
-      e.preventDefault();
-      const btn=e.currentTarget.querySelector('button[type="submit"]');
-      if(btn){btn.textContent='Thank you';btn.disabled=true}
-    });
+    formEl?.addEventListener('submit',e=>{e.preventDefault();const type=formEl.id.startsWith('investment')?'investment':'valuation';submitLead(formEl,type+'_review',{report:reportData(type)});});
   });
-
-
 
   // v5.4 contextual definitions
   let tooltip;
@@ -507,7 +492,7 @@ if(document.body.classList.contains('services-page')){
   document.querySelectorAll('[data-results-close]').forEach(b=>b.addEventListener('click',closeResultsModals));
   document.querySelectorAll('[data-email-results]').forEach(b=>b.addEventListener('click',()=>{exportType=b.dataset.emailResults;$('results-email-form-view').hidden=false;$('results-email-confirmation').hidden=true;$('results-email-address').value='';openResultsModal(emailModal)}));
   document.querySelectorAll('[data-print-results]').forEach(b=>b.addEventListener('click',()=>{exportType=b.dataset.printResults;$('results-report-preview').innerHTML=reportHTML(exportType);openResultsModal(previewModal)}));
-  $('results-email-form')?.addEventListener('submit',e=>{e.preventDefault();const email=$('results-email-address').value.trim();if(!email)return;const subject=encodeURIComponent('Latitude Stone '+(exportType==='valuation'?'Property Value':'Investment Analysis')+' Results');const body=encodeURIComponent(plainSummary(exportType));window.location.href=`mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;$('results-confirm-email').textContent=email;$('results-email-form-view').hidden=true;$('results-email-confirmation').hidden=false;});
+  $('results-email-form')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,email=$('results-email-address').value.trim();const result=await submitLead(form,exportType+'_results',{report:reportData(exportType)});if(result?.emailAccepted===true){$('results-confirm-email').textContent=email;$('results-email-form-view').hidden=true;$('results-email-confirmation').hidden=false;}});
   $('results-print-confirm')?.addEventListener('click',()=>{const html=reportHTML(exportType);const w=window.open('','_blank','width=900,height=1100');if(!w)return;w.document.write(`<!doctype html><html><head><title>Latitude Stone Results</title><style>body{font-family:Arial,sans-serif;margin:0;padding:32px;color:#17202a}.report-sheet{max-width:760px;min-height:920px;margin:auto}.report-header{display:flex;justify-content:space-between;gap:30px;padding-bottom:24px;border-bottom:1px solid #d9d2c3}.report-brand{text-align:left}.report-brand strong{display:block;letter-spacing:4px;font-size:18px;font-weight:500}.report-brand span{display:block;letter-spacing:3px;font-size:8px;color:#8b7248;margin-top:4px}.report-title{text-align:right;font-size:11px}.report-title strong{display:block;font-size:14px}.report-section{margin-top:46px}.report-section h4{font-size:12px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #ddd}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 22px}.report-item span{display:block;color:#69737c;font-size:9px}.report-item strong{display:block;margin-top:4px;font-size:12px}.report-disclaimer{margin-top:48px;padding-top:18px;border-top:1px solid #ddd;color:#69737c;font-size:8px;line-height:1.55}@media print{body{padding:0}.report-sheet{min-height:0}}</style></head><body>${html}<script>window.onload=()=>setTimeout(()=>window.print(),200)<\/script></body></html>`);w.document.close();});
 
   document.addEventListener('keydown',e=>{
