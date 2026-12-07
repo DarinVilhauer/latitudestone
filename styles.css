@@ -4512,3 +4512,20 @@ button.intel-tool-card{cursor:pointer}
 .lead-status{font-size:14px;line-height:1.5;color:inherit;margin:12px 0;overflow-wrap:anywhere}
 .lead-status.lead-error{color:#b42318}
 .lead-verification{max-width:100%;margin:10px 0}
+
+/* Final review: community viewport and confirmation */
+.community-dialog{max-height:calc(100dvh - 40px)!important;height:min(800px,calc(100dvh - 40px))!important;overflow:hidden!important;grid-template-rows:minmax(0,1fr)!important}
+.community-form-panel{display:block!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;padding:36px 38px!important;box-sizing:border-box}
+.community-form-panel .community-two-col>label:has(input[type=email]){grid-column:1/-1}
+.community-form-panel .community-form{padding-bottom:8px}
+.community-image-panel{min-height:0!important;height:100%!important}
+.community-close{position:absolute!important;top:12px!important;right:18px!important}
+#calendar-days button:disabled,#time-grid button:disabled{color:#a3a3a3!important;cursor:not-allowed;opacity:.55}
+.lead-confirm-dialog{width:min(480px,calc(100% - 32px));border:0;padding:32px;text-align:center;color:#14212d;box-sizing:border-box;box-shadow:0 20px 70px #0005}
+.lead-confirm-dialog::backdrop{background:#09121bc9}.lead-confirm-dialog h2{font-size:28px;margin:16px 0}.lead-confirm-dialog p{line-height:1.5;margin-bottom:24px}.lead-confirm-dialog button{width:100%}
+@media(max-width:860px){.community-dialog{display:block!important;width:min(680px,calc(100vw - 32px))!important;height:auto!important}.community-image-panel{display:none!important}.community-form-panel{max-height:calc(100dvh - 40px)!important;padding:48px 24px 32px!important}.community-close{color:#14212d!important;background:white!important;border-radius:50%}}
+
+.article-page .site-header{background:#10151b}.ls-article{max-width:820px;margin:0 auto;padding:130px 24px 70px;line-height:1.7}.ls-article h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:16px 0}.ls-article h2{font-size:24px;margin:28px 0 8px}.ls-article img{width:100%;max-height:420px;object-fit:cover;margin:20px 0}.ls-article a,.insight-grid article a{color:#806a43}.article-disclaimer{font-size:12px;color:#626b73}
+
+@media(min-width:861px){.services-page .services-hero,.schedule-page .schedule-hero,.about-page .about-hero,.insights-page .intel-hero{height:var(--interior-hero-height)!important;min-height:var(--interior-hero-height)!important}}
+@media(max-width:860px){.home-page .site-header:not(.scrolled){background:transparent!important}}

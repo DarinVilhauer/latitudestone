@@ -39,15 +39,15 @@
 <div class="intel-card-grid">
 <article class="intel-insight-card reveal">
 <img alt="Dallas skyline at sunset" src="assets/insight-market.jpg">
-<div class="intel-card-copy"><small>Market outlook</small><h3>Q3 North Texas Market Outlook</h3><p>Key trends shaping commercial real estate across DFW.</p><a href="#" aria-label="Read Q3 North Texas Market Outlook">Read insight <span>→</span></a></div>
+<div class="intel-card-copy"><small>Market outlook</small><h3>North Texas Commercial Real Estate Outlook</h3><p>What investors and business owners should evaluate across Dallas–Fort Worth.</p><a href="north-texas-cre-outlook.html" aria-label="Read Q3 North Texas Market Outlook">Read insight <span>→</span></a></div>
 </article>
 <article class="intel-insight-card reveal">
 <img alt="Commercial development under construction" src="assets/insight-construction.jpg">
-<div class="intel-card-copy"><small>Development</small><h3>Industrial Development Pipeline Remains Strong</h3><p>New supply, tenant demand, and where activity is concentrating.</p><a href="#" aria-label="Read Industrial Development Pipeline">Read insight <span>→</span></a></div>
+<div class="intel-card-copy"><small>Development</small><h3>North Texas Industrial Development: What to Watch</h3><p>How new supply, location and tenant requirements shape industrial opportunities.</p><a href="north-texas-industrial-development.html" aria-label="Read Industrial Development Pipeline">Read insight <span>→</span></a></div>
 </article>
 <article class="intel-insight-card reveal">
 <img alt="Mixed-use commercial development" src="assets/insight-mixed-use.jpg">
-<div class="intel-card-copy"><small>Investment insight</small><h3>Capital Markets Update: Opportunities Ahead</h3><p>What investors are watching as financing and pricing evolve.</p><a href="#" aria-label="Read Capital Markets Update">Read insight <span>→</span></a></div>
+<div class="intel-card-copy"><small>Investment insight</small><h3>Commercial Real Estate Capital Markets: Finding Value</h3><p>A practical approach to financing, pricing and investment decisions.</p><a href="commercial-real-estate-capital-markets.html" aria-label="Read Capital Markets Update">Read insight <span>→</span></a></div>
 </article>
 </div>
 </section>
@@ -98,8 +98,8 @@
 <label>Purchase Price
 <div class="money-input"><span>$</span><input id="calc-price" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter purchase price"></div>
 </label>
-<label class="defined-term">Annual NOI <button class="term-info" type="button" aria-label="What is NOI?" data-definition="Net operating income. Property income after operating expenses, before debt service.">i</button>
-<div class="money-input"><span>$</span><input id="calc-noi" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter annual NOI"></div>
+<label class="defined-term">Annual NOI 
+<div class="money-input"><span>$</span><input id="calc-noi" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter annual NOI"></div><button class="term-info" type="button" aria-label="What is NOI?" data-definition="Net operating income. Property income after operating expenses, before debt service.">i</button>
 </label>
 </div>
 
@@ -150,7 +150,7 @@
 
 <div class="calculator-bottom calculator-export-bottom">
 <p>For informational and preliminary analysis purposes only. Results are estimates based on user-provided information and assumptions and are not financial, lending, tax, legal, appraisal, or investment advice. Actual financing terms, lender requirements, expenses, and investment performance may vary. Users should independently verify all information before making a real estate or financing decision.</p>
-<div class="calculator-export-actions"><button type="button" class="calculator-text-action" data-email-results="investment">Email Results</button><span>|</span><button type="button" class="calculator-text-action" data-print-results="investment">Print / Save PDF</button></div>
+<div class="calculator-export-actions"><button type="button" class="calculator-text-action" data-email-results="investment">Email Results</button><span>|</span><button type="button" class="calculator-text-action investment-lead-trigger">Request a Review</button><span>|</span><button type="button" class="calculator-text-action" data-print-results="investment">Print / Save PDF</button></div>
 </div>
 </section>
 
@@ -166,8 +166,8 @@
 
 <form class="calculator-form" id="valuation-calculator-form" novalidate>
 <div class="calculator-primary">
-<label class="defined-term">Annual NOI <button class="term-info" type="button" aria-label="What is NOI?" data-definition="Net operating income. Property income after operating expenses, before debt service.">i</button>
-<div class="money-input"><span>$</span><input id="valuation-noi" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter annual NOI"></div>
+<label class="defined-term">Annual NOI 
+<div class="money-input"><span>$</span><input id="valuation-noi" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter annual NOI"></div><button class="term-info" type="button" aria-label="What is NOI?" data-definition="Net operating income. Property income after operating expenses, before debt service.">i</button>
 </label>
 <label>Property Type
 <div class="select-input"><select id="valuation-type">
@@ -212,7 +212,7 @@
 <strong>Looking for a more precise estimate?</strong>
 <p>Property value can vary based on location, tenancy, lease structure, property condition, and current market conditions.</p>
 </div>
-<div class="valuation-disclaimer calculator-export-bottom"><p>For informational and preliminary estimation purposes only. Results are based on user-provided NOI and selected cap-rate assumptions and do not constitute an appraisal, broker opinion of value, or guarantee of market value. Actual property value may vary based on property-specific information and market conditions.</p><div class="calculator-export-actions"><button type="button" class="calculator-text-action" data-email-results="valuation">Email Results</button><span>|</span><button type="button" class="calculator-text-action" data-print-results="valuation">Print / Save PDF</button></div></div>
+<div class="valuation-disclaimer calculator-export-bottom"><p>For informational and preliminary estimation purposes only. Results are based on user-provided NOI and selected cap-rate assumptions and do not constitute an appraisal, broker opinion of value, or guarantee of market value. Actual property value may vary based on property-specific information and market conditions.</p><div class="calculator-export-actions"><button type="button" class="calculator-text-action" data-email-results="valuation">Email Results</button><span>|</span><button type="button" class="calculator-text-action valuation-lead-trigger">Request a Review</button><span>|</span><button type="button" class="calculator-text-action" data-print-results="valuation">Print / Save PDF</button></div></div>
 </section>
 </div>
 </div>
@@ -236,7 +236,7 @@
 <div><b><a class="footer-heading-link" href="services.html">What we do</a></b><a href="services.html#advisory">Advisory services</a><a href="services.html#investment-sales">Investment sales</a><a href="services.html#property-disposition">Property disposition</a><a href="services.html#tenant-representation">Tenant representation</a><a href="services.html#property-management">Property &amp; asset management</a></div>
 <div><b>Resources</b><a href="index.html#market">Our market</a><a href="insights.html">Market intelligence</a><a aria-controls="community-modal" aria-haspopup="dialog" class="community-trigger footer-community-trigger" href="#community-modal">Join our community</a></div>
 </div>
-<div class="footer-bottom"><p>© 2026 Latitude Stone Real Estate Group, LLC. All rights reserved.</p><p class="compliance-links"><a href="https://www.trec.texas.gov/forms/information-about-brokerage-services" rel="noopener" target="_blank">Information About Brokerage Services (IABS)</a><span>|</span><a href="https://www.trec.texas.gov/forms/consumer-protection-notice" rel="noopener" target="_blank">Consumer Protection Notice</a></p></div>
+<div class="footer-bottom"><p>© 2026 Latitude Stone Real Estate Group, LLC. All rights reserved.</p><p class="compliance-links"><a href="https://www.raiderx.net/api/iabs/d2a5c70e-a47c-4dad-a8e3-2ce7b0d43c58" rel="noopener" target="_blank">Information About Brokerage Services (IABS)</a><span>|</span><a href="https://www.raiderx.net/CPN.pdf" rel="noopener" target="_blank">Consumer Protection Notice</a></p></div>
 </footer>
 
 <div aria-hidden="true" class="community-modal" id="community-modal">

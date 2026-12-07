@@ -75,10 +75,11 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&communityMo
 roleInputs.forEach(input=>input.addEventListener('change',()=>{
   rolePanels.forEach(panel=>{panel.hidden=panel.dataset.rolePanel!==input.value;});
 }));
-communityForm?.addEventListener('submit',event=>{
+communityForm?.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!communityForm.reportValidity())return;
-  submitLead(communityForm,'community');
+  const result=await submitLead(communityForm,'community');
+  if(result){closeCommunityModal();communityForm.reset();rolePanels.forEach(panel=>panel.hidden=true);showLeadConfirmation('Welcome to the Community!','Thank you for joining the Latitude Stone Community. We look forward to sharing North Texas commercial real estate insights with you.');}
 });
 
 // Schedule consultation page calendar and submission
@@ -91,7 +92,12 @@ const consultationTime=document.querySelector('#consultation-time');
 const scheduleSubmit=document.querySelector('#schedule-submit');
 
 if(scheduleForm&&calendarDays){
-  const today=new Date(); today.setHours(0,0,0,0);
+  const centralParts=()=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const now=centralParts();const today=new Date(+now.year,+now.month-1,+now.day);
+  const dateKey=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  function holiday(d){const y=d.getFullYear(),days=new Set();const add=(m,n)=>{const x=new Date(y,m,n);if(x.getDay()===6)x.setDate(x.getDate()-1);else if(x.getDay()===0)x.setDate(x.getDate()+1);days.add(dateKey(x));};const nth=(m,w,n)=>days.add(dateKey(new Date(y,m,1+(w-new Date(y,m,1).getDay()+7)%7+7*(n-1))));add(0,1);add(5,19);add(6,4);add(10,11);add(11,25);nth(0,1,3);nth(1,1,3);nth(8,1,1);nth(9,1,2);nth(10,4,4);const may=new Date(y,5,0);may.setDate(may.getDate()-(may.getDay()+6)%7);days.add(dateKey(may));if(new Date(y+1,0,1).getDay()===6)days.add(dateKey(new Date(y,11,31)));return days.has(dateKey(d));}
+  function updateTimes(){const n=centralParts(),same=selectedDate&&dateKey(selectedDate)===dateKey(new Date(+n.year,+n.month-1,+n.day));document.querySelectorAll('#time-grid button').forEach((b,i)=>{b.disabled=!selectedDate||(same&&[9,10,11,13,14,15][i]*60<=+n.hour*60 + +n.minute);if(b.disabled&&b.classList.contains('selected')){b.classList.remove('selected');consultationTime.value='';}});}
+
   let viewDate=new Date(today.getFullYear(),today.getMonth(),1);
   let selectedDate=null;
 
@@ -133,14 +139,14 @@ if(scheduleForm&&calendarDays){
     }
     for(let d=1;d<=total;d++){
       const b=document.createElement('button');
-      b.type='button';b.textContent=d; b.disabled=new Date(y,m,d)<today;
+      b.type='button';b.textContent=d; const day=new Date(y,m,d);b.disabled=day<today||[0,6].includes(day.getDay())||holiday(day);if(selectedDate&&dateKey(day)===dateKey(selectedDate))b.classList.add('selected');
       b.addEventListener('click',()=>{
         selectedDate=new Date(y,m,d);
         document.querySelectorAll('#calendar-days button').forEach(x=>x.classList.remove('selected'));
         b.classList.add('selected');
         const label=selectedDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
         selectedDateLabel.textContent=label;
-        consultationDate.value=label;
+        consultationDate.value=label;consultationTime.value='';document.querySelectorAll('#time-grid button').forEach(x=>x.classList.remove('selected'));updateTimes();
         updateScheduleCTA();
       });
       calendarDays.appendChild(b);
@@ -166,17 +172,20 @@ if(scheduleForm&&calendarDays){
   scheduleForm.addEventListener('input',updateScheduleCTA);
   scheduleForm.addEventListener('change',updateScheduleCTA);
 
-  scheduleForm.addEventListener('submit',event=>{
+  scheduleForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!scheduleForm.reportValidity())return;
     if(!consultationDate.value||!consultationTime.value){
       alert('Please select a date and time.');
       return;
     }
-    submitLead(scheduleForm,'consultation',{},scheduleSubmit);
+    updateTimes();if(!consultationTime.value){updateScheduleCTA();return;}
+    const result=await submitLead(scheduleForm,'consultation',{},scheduleSubmit);
+    if(result){scheduleForm.reset();selectedDate=null;consultationDate.value='';consultationTime.value='';selectedDateLabel.textContent='Select a date';document.querySelectorAll('#time-grid button').forEach(x=>x.classList.remove('selected'));renderCalendar();updateTimes();updateScheduleCTA();showLeadConfirmation('Consultation Requested','Thank you for reaching out. Someone from Latitude Stone will be in touch shortly to confirm availability.');}
   });
 
   renderCalendar();
+  updateTimes();
   updateScheduleCTA();
 }
 
@@ -456,7 +465,7 @@ if(document.body.classList.contains('services-page')){
   document.querySelectorAll('[data-valuation-close]').forEach(el=>el.addEventListener('click',closeValuation));
 
   [$('investment-review-form'),$('valuation-review-form')].forEach(formEl=>{
-    formEl?.addEventListener('submit',e=>{e.preventDefault();const type=formEl.id.startsWith('investment')?'investment':'valuation';submitLead(formEl,type+'_review',{report:reportData(type)});});
+    formEl?.addEventListener('submit',async e=>{e.preventDefault();const type=formEl.id.startsWith('investment')?'investment':'valuation';const result=await submitLead(formEl,type+'_review',{report:reportData(type)});if(result){type==='investment'?closeInvestment():closeValuation();formEl.reset();showLeadConfirmation('Review Requested','Thank you. Someone from Latitude Stone will be in touch shortly.');}});
   });
 
   // v5.4 contextual definitions
@@ -506,3 +515,5 @@ if(document.body.classList.contains('services-page')){
   clearValuationResults();
   selectTool('investment');
 })();
+
+function showLeadConfirmation(title,message){const d=document.createElement('dialog');d.className='lead-confirm-dialog';d.innerHTML='<div class="results-confirm-icon">✓</div><h2></h2><p></p><button type="button" class="community-submit">Close</button>';d.querySelector('h2').textContent=title;d.querySelector('p').textContent=message;d.setAttribute('aria-label',title);document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
