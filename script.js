@@ -258,7 +258,7 @@ if(document.body.classList.contains('services-page')){
       panel.hidden=!active;
     });
   }
-  toolButtons.forEach(btn=>btn.addEventListener('click',()=>selectTool(btn.dataset.tool)));
+  toolButtons.forEach(btn=>btn.addEventListener('click',()=>{selectTool(btn.dataset.tool);window.lsCalculatorEvent?.(btn.dataset.tool)}));
 
   // Investment Analysis
   const inv={

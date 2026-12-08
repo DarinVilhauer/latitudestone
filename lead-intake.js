@@ -32,6 +32,7 @@ async function submitLead(form,formType,extra={},button){
   clearTimeout(timer);if(button)button.textContent='Submitting…';setStatus('Submitting your request…');
   const response=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
   const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Unable to submit. Please try again.');
+  if(!formType.endsWith('_results')||result.emailAccepted===true)window.lsLeadEvent?.(formType);
   setStatus(formType==='consultation'?'Request received. We will contact you to confirm availability.':result.message||'Thank you. Your request was received.');return result;
  }catch(error){setStatus(error.message||'Unable to submit. Please try again.',true);return null;}
  finally{clearTimeout(timer);if(widget!==undefined)ts.remove(widget);holder.remove();delete form.dataset.pending;if(button){button.disabled=false;button.innerHTML=original;}}
