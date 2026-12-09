@@ -32,11 +32,24 @@ const dots=[...document.querySelectorAll('.hero-dots button')];
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let activeSlide=0;
 let heroTimer;
-function showSlide(index){activeSlide=(index+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===activeSlide));dots.forEach((dot,i)=>dot.classList.toggle('active',i===activeSlide));}
+let slideRequest=0;
+const heroImages=new Map();
+function prepareSlide(index){
+ const slide=slides[index]; const name=slide?.dataset.heroImage;
+ if(!name||index===0)return Promise.resolve(true);
+ const suffix=window.matchMedia('(max-width: 767px)').matches?'-mobile':'';
+ const url=`assets/${name}${suffix}.webp`;
+ if(!heroImages.has(url))heroImages.set(url,new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>{heroImages.delete(url);resolve(false)};img.src=url;}));
+ return heroImages.get(url).then(ok=>{if(ok)slide.style.backgroundImage=`url('${url}')`;return ok;});
+}
+async function showSlide(index){if(!slides.length)return;const next=(index+slides.length)%slides.length;const request=++slideRequest;if(!await prepareSlide(next)||request!==slideRequest)return;activeSlide=next;slides.forEach((slide,i)=>slide.classList.toggle('active',i===activeSlide));dots.forEach((dot,i)=>dot.classList.toggle('active',i===activeSlide));if(!reduceMotion)prepareSlide((activeSlide+1)%slides.length);}
 function startHero(){if(reduceMotion||slides.length<2)return;clearInterval(heroTimer);heroTimer=setInterval(()=>showSlide(activeSlide+1),7000);}
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);startHero();}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(heroTimer);else startHero();});
-startHero();
+function initializeHero(){if(!reduceMotion&&slides.length>1)prepareSlide(1);startHero();}
+if(document.readyState==='complete')initializeHero();else window.addEventListener('load',initializeHero,{once:true});
+const homeMap=document.querySelector('.home-page #market .market-map');
+if(homeMap){const mapObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){homeMap.classList.add('image-ready');mapObserver.disconnect();}},{rootMargin:'400px'});mapObserver.observe(homeMap);}
 
 
 

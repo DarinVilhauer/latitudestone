@@ -4581,3 +4581,13 @@ button.intel-tool-card{cursor:pointer}
 #results-email-form input[name="last_name"],
 #results-email-form input[type="email"] {display:block;width:100%;min-width:0;height:48px;box-sizing:border-box;margin-top:8px;padding:14px;border:1px solid #cfd4d8;border-radius:0;background:#fff;font:inherit;font-size:15px;color:inherit;}
 @media(max-width:640px){#results-email-form .community-two-col{grid-template-columns:minmax(0,1fr);gap:0!important;}}
+
+/* v5.9.4: homepage-only optimized image delivery. */
+.home-page #home .hero-slide[data-hero-image="hero-building"]{background-image:url('assets/hero-building.webp')}
+.home-page #market .market-map{background-image:none!important}
+.home-page #market .market-map.image-ready{background-image:url('assets/metroplex-map-reference.webp')!important}
+.home-page .contact-cta{background-image:linear-gradient(90deg,#040b12 0%,#040b12 34%,rgba(4,11,18,.94) 52%,rgba(4,11,18,.7) 100%),url('assets/hero-building.webp')}
+@media(max-width:767px){
+.home-page #home .hero-slide[data-hero-image="hero-building"]{background-image:url('assets/hero-building-mobile.webp')}
+.home-page .contact-cta{background-image:linear-gradient(90deg,#040b12 0%,#040b12 34%,rgba(4,11,18,.94) 52%,rgba(4,11,18,.7) 100%),url('assets/hero-building-mobile.webp')}
+}
