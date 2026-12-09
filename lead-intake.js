@@ -27,7 +27,7 @@ async function submitLead(form,formType,extra={},button){
   ts=await Promise.race([loadTurnstile(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Security service timed out.')),15000))]);
   payload.turnstileToken=await new Promise((resolve,reject)=>{
    timer=setTimeout(()=>reject(new Error('Security verification timed out. Please try again.')),120000);
-   widget=ts.render(holder,{sitekey:TURNSTILE_SITE_KEY,callback:resolve,'error-callback':()=>reject(new Error('Security verification failed. Please try again.')),'expired-callback':()=>reject(new Error('Security verification expired. Please try again.'))});
+   widget=ts.render(holder,{sitekey:TURNSTILE_SITE_KEY,appearance:'interaction-only',size:'flexible','before-interactive-callback':()=>{setStatus('Please complete the human verification below to continue.');requestAnimationFrame(()=>{if(holder.isConnected)holder.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});});},callback:resolve,'error-callback':()=>reject(new Error('Security verification failed. Please try again.')),'expired-callback':()=>reject(new Error('Security verification expired. Please try again.'))});
   });
   clearTimeout(timer);if(button)button.textContent='Submitting…';setStatus('Submitting your request…');
   const response=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});

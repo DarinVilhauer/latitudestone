@@ -4574,3 +4574,10 @@ button.intel-tool-card{cursor:pointer}
   .home-page #why.why{padding-top:48px!important;padding-bottom:48px!important}
   .insights-page .intel-card-copy h3,.insights-page .intel-card-copy p{min-height:0}
 }
+
+/* v5.9.3: shared calculator email form only */
+#results-email-form .community-two-col {grid-template-columns:repeat(2,minmax(0,1fr));}
+#results-email-form input[name="first_name"],
+#results-email-form input[name="last_name"],
+#results-email-form input[type="email"] {display:block;width:100%;min-width:0;height:48px;box-sizing:border-box;margin-top:8px;padding:14px;border:1px solid #cfd4d8;border-radius:0;background:#fff;font:inherit;font-size:15px;color:inherit;}
+@media(max-width:640px){#results-email-form .community-two-col{grid-template-columns:minmax(0,1fr);gap:0!important;}}
