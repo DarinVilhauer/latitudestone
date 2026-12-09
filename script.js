@@ -146,13 +146,13 @@ if(scheduleForm&&calendarDays){
     const y=viewDate.getFullYear(),m=viewDate.getMonth();
     const first=new Date(y,m,1).getDay(), total=new Date(y,m+1,0).getDate();
     for(let i=0;i<first;i++){
-      const b=document.createElement('button');
-      b.type='button';b.className='muted';b.disabled=true;b.textContent='';
+      const b=document.createElement('span');
+      b.className='calendar-placeholder';b.setAttribute('aria-hidden','true');
       calendarDays.appendChild(b);
     }
     for(let d=1;d<=total;d++){
       const b=document.createElement('button');
-      b.type='button';b.textContent=d; const day=new Date(y,m,d);b.disabled=day<today||[0,6].includes(day.getDay())||holiday(day);if(selectedDate&&dateKey(day)===dateKey(selectedDate))b.classList.add('selected');
+      b.type='button';b.textContent=d; const day=new Date(y,m,d);b.setAttribute('aria-label',day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}));b.disabled=day<today||[0,6].includes(day.getDay())||holiday(day);if(selectedDate&&dateKey(day)===dateKey(selectedDate))b.classList.add('selected');
       b.addEventListener('click',()=>{
         selectedDate=new Date(y,m,d);
         document.querySelectorAll('#calendar-days button').forEach(x=>x.classList.remove('selected'));

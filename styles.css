@@ -4591,3 +4591,32 @@ button.intel-tool-card{cursor:pointer}
 .home-page #home .hero-slide[data-hero-image="hero-building"]{background-image:url('assets/hero-building-mobile.webp')}
 .home-page .contact-cta{background-image:linear-gradient(90deg,#040b12 0%,#040b12 34%,rgba(4,11,18,.94) 52%,rgba(4,11,18,.7) 100%),url('assets/hero-building-mobile.webp')}
 }
+
+/* v5.9.5 — targeted performance, accessibility and desktop layout */
+.services-page .services-hero::before{background-image:url('assets/services-hero-dallas.webp')!important}
+.schedule-page .schedule-hero{background-image:url('assets/consultation-dallas-morning.webp')!important}
+.insights-page .intel-hero-image{background-image:url('assets/market-intelligence-hero.webp')!important}
+.services-page .services-hero-copy.reveal,.insights-page .intel-hero-copy.reveal{opacity:1!important;transform:none!important}
+@media(max-width:767px){
+.services-page .services-hero::before{background-image:url('assets/services-hero-dallas-mobile.webp')!important}
+.schedule-page .schedule-hero{background-image:url('assets/consultation-dallas-morning-mobile.webp')!important}
+.insights-page .intel-hero-image{background-image:url('assets/market-intelligence-hero-mobile.webp')!important}}
+.home-page #why.why{height:auto!important;min-height:0!important;align-content:center!important;padding-block:64px!important}
+@media(min-width:861px){
+.home-page #darin.meet-darin{height:auto!important;min-height:0!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:clamp(32px,4vw,70px)!important;padding-block:64px!important;align-items:center!important}
+.home-page #darin .portrait-wrap{width:100%!important;max-width:520px!important;justify-self:center!important}
+.home-page #darin .portrait-wrap img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important}
+.home-page #market.market{height:auto!important;min-height:0!important;align-items:stretch!important}
+.home-page #market .market-copy{padding-block:clamp(36px,4vw,68px)!important}
+.home-page #market .market-map{min-height:0!important;background-size:contain!important;background-position:center!important;background-color:#eff0f1!important}
+}
+@media(max-width:860px){.home-page #why.why{padding-block:48px!important}}
+.home-page #darin .darin-eyebrow,.home-page #insights .insights-page-link{color:#80663f!important}
+footer .footer-brand span,footer .footer-grid b,footer .footer-grid b .footer-heading-link,footer .footer-bottom,footer .footer-bottom p,footer .compliance-links a,footer .ls-privacy-links,footer .ls-privacy-links a,footer .ls-privacy-links button,.legal-footer a,.legal-footer button{color:#705a38!important}
+.schedule-page .schedule-privacy{color:#515960!important}
+.calendar-placeholder{display:block;aspect-ratio:1}
+.home-page .hero-dots{gap:4px!important;align-items:center}
+.home-page .hero-dots button,.home-page .hero-dots button.active{position:relative;width:28px!important;height:28px!important;border:0!important;background:transparent!important;border-radius:0!important}
+.home-page .hero-dots button::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:8px;background:#fff}
+.home-page .hero-dots button.active::after{width:19px;background:#fff}
+@media(max-width:860px){footer .footer-grid>div:not(.footer-brand){gap:4px!important}footer .footer-grid>div:not(.footer-brand)>a,footer .footer-grid a.footer-community-trigger{display:flex!important;align-items:center!important;min-height:28px!important;padding-block:4px!important}}
