@@ -4556,3 +4556,21 @@ button.intel-tool-card{cursor:pointer}
 .article-byline{font-size:14px;color:#806a43}
 .ls-privacy-links{font-size:12px;color:#b5a078;margin-top:16px}.ls-privacy-links button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
 .ls-consent{position:fixed;bottom:16px;left:16px;right:16px;max-width:640px;z-index:60;background:#101820;color:#f8f7f2;border:1px solid #b5a078;padding:20px;box-shadow:0 8px 30px #0005;font:14px/1.5 var(--sans)}.ls-consent[hidden]{display:none!important}.ls-consent p{margin:0 0 12px}.ls-consent a{text-decoration:underline}.ls-consent button{font:inherit;padding:9px 14px;margin:4px 8px 0 0;border:1px solid #b5a078;background:#101820;color:#fff;cursor:pointer}.ls-consent button:focus-visible,.ls-privacy-links button:focus-visible{outline:2px solid #e0b958;outline-offset:3px}
+
+/* v5.9.2 — approved five-item visual punch list only */
+.ls-consent{left:auto;right:16px;width:420px;max-width:calc(100% - 32px);padding:16px;font-size:13px}
+.ls-consent p{margin-bottom:8px}
+.ls-consent button{padding:8px 11px;margin-right:6px}
+.insights-page .intel-insight-card{display:flex;flex-direction:column}
+.insights-page .intel-insight-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;flex:none}
+.insights-page .intel-card-copy{display:flex;flex-direction:column;flex:1}
+.insights-page .intel-card-copy a{margin-top:auto;padding-top:10px}
+@media(min-width:861px){.insights-page .intel-card-copy h3{min-height:2.44em}}
+.home-page #what-we-do .service-card h3{transform:none!important}
+.home-page #why.why{padding-top:64px!important;padding-bottom:64px!important;row-gap:20px!important}
+.home-page #why .why-learn-more{margin-top:8px!important}
+@media(max-width:860px){
+  .home-page #darin .portrait-wrap img{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover!important;object-position:center!important}
+  .home-page #why.why{padding-top:48px!important;padding-bottom:48px!important}
+  .insights-page .intel-card-copy h3,.insights-page .intel-card-copy p{min-height:0}
+}
