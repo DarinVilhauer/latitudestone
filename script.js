@@ -273,6 +273,20 @@ if(document.body.classList.contains('services-page')){
   }
   toolButtons.forEach(btn=>btn.addEventListener('click',()=>{selectTool(btn.dataset.tool);window.lsCalculatorEvent?.(btn.dataset.tool)}));
 
+  // Direct calculator links: reveal the requested panel before scrolling.
+  function openCalculatorHash(){
+    const names={'#investment-calculator':'investment','#valuation-calculator':'valuation'};
+    const name=names[location.hash];
+    if(!name) return;
+    selectTool(name);
+    const panel=panels.find(p=>p.dataset.toolPanel===name);
+    if(panel) requestAnimationFrame(()=>panel.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  window.addEventListener('hashchange',openCalculatorHash);
+  if(document.readyState==='complete') openCalculatorHash();
+  else window.addEventListener('load',openCalculatorHash,{once:true});
+  openCalculatorHash();
+
   // Investment Analysis
   const inv={
     price:$('calc-price'), noi:$('calc-noi'), ltv:$('calc-ltv'), down:$('calc-down'),

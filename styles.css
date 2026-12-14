@@ -4620,3 +4620,10 @@ footer .footer-brand span,footer .footer-grid b,footer .footer-grid b .footer-he
 .home-page .hero-dots button::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:8px;background:#fff}
 .home-page .hero-dots button.active::after{width:19px;background:#fff}
 @media(max-width:860px){footer .footer-grid>div:not(.footer-brand){gap:4px!important}footer .footer-grid>div:not(.footer-brand)>a,footer .footer-grid a.footer-community-trigger{display:flex!important;align-items:center!important;min-height:28px!important;padding-block:4px!important}}
+
+/* v5.9.6: LinkedIn footer link and calculator deep links */
+footer a.ls-linkedin{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;align-self:flex-start;color:#947747!important;transition:color .2s ease;margin:0 0 0 -9px;padding:0!important}
+footer a.ls-linkedin:hover,footer a.ls-linkedin:focus-visible{color:#040b12!important}
+footer a.ls-linkedin:focus-visible{outline:2px solid #040b12;outline-offset:2px}
+#investment-calculator,#valuation-calculator{scroll-margin-top:100px}
+@media(prefers-reduced-motion:reduce){footer a.ls-linkedin{transition:none}}
