@@ -4684,3 +4684,25 @@ footer .compliance-links { align-items: center; }
 .calculator-page .calc-article-wrap .calc-education{margin-top:0}
 @media(max-width:860px){.calculator-page .site-header nav.open{background:#040b12!important}}
 @media(max-width:767px){.calculator-valuation-page{--calc-hero-image:url('assets/hero-building-mobile.webp')}.calculator-investment-page{--calc-hero-image:url('assets/hero-dallas-mobile.webp')}.calculator-page .calc-hero .calc-page-wrap{padding:100px 16px 28px}.calculator-page .calc-page-intro{margin-bottom:20px}.calculator-page .calc-page-intro h1{font-size:clamp(28px,6vw,40px)}.calculator-page .calc-page-intro p:not(.eyebrow){font-size:15px}.calculator-page .calc-hero .calculator-heading{padding:12px 22px}.calculator-page .calc-hero .calc-free-label{font-size:10px}.calculator-page .calc-article-wrap{padding-top:28px}}
+
+/* Calculator photography and framed hero — v612 */
+.calculator-valuation-page{--calc-hero-image:url('assets/calculator-valuation.webp');--calc-hero-position:center 25%}
+.calculator-investment-page{--calc-hero-image:url('assets/calculator-investment.webp');--calc-hero-position:center center}
+.calculator-page .calc-hero{background-image:linear-gradient(180deg,rgba(4,11,18,.55),rgba(4,11,18,.10) 23%,rgba(4,11,18,.16)),var(--calc-hero-image);background-position:var(--calc-hero-position);background-size:cover}
+.calculator-page .calc-hero .calc-page-wrap{max-width:1160px;padding-top:112px;padding-bottom:48px}
+.calc-hero-frame{background:rgba(9,17,27,.79);padding:clamp(16px,2.6vw,36px);box-shadow:0 18px 50px #0003}
+.calculator-page .calc-page-intro p.calc-free-label{color:#e0cba4;font-size:13px;margin-top:8px;text-transform:none;letter-spacing:.025em}
+.calculator-page .calc-hero .calculator-heading{justify-content:flex-end;padding:4px 36px 0;border-bottom:0;min-height:0}
+.calculator-page .calc-hero .calculator-reset{margin:0;min-height:32px}
+.insights-page .calc-hub-grid #valuation-calculator{--card-image:url('assets/calculator-valuation-card.webp');--card-position:center 30%}
+.insights-page .calc-hub-grid #investment-calculator{--card-image:url('assets/calculator-investment-card.webp');--card-position:center center}
+.insights-page .calc-hub-grid .intel-tool-card.active{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:26px;background:#101923!important;border:1px solid #b5a078!important;box-shadow:none;transform:none}
+.insights-page .calc-hub-grid .intel-tool-card.active::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--card-image) var(--card-position)/cover no-repeat;transition:transform .4s ease}
+.insights-page .calc-hub-grid .intel-tool-card.active::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,11,18,.04) 15%,rgba(4,11,18,.76) 57%,rgba(4,11,18,.97))}
+.insights-page .calc-hub-grid .intel-tool-card.active p{color:#f0f1f2!important}
+.insights-page .calc-hub-grid .intel-tool-card.active .tool-link{color:#e0cba4!important;transition:transform .25s ease;align-self:flex-start}
+.insights-page .calc-hub-grid .intel-tool-card.active:hover::before{transform:scale(1.045)}
+.insights-page .calc-hub-grid .intel-tool-card.active:hover .tool-link{transform:translateX(4px)}
+.insights-page .calc-hub-grid .intel-tool-card.active:focus-visible{outline:3px solid #80663f;outline-offset:4px}
+@media(max-width:767px){.calculator-valuation-page{--calc-hero-image:url('assets/calculator-valuation-mobile.webp');--calc-hero-position:center top}.calculator-investment-page{--calc-hero-image:url('assets/calculator-investment-mobile.webp')}.calculator-page .calc-hero .calc-page-wrap{padding:96px 10px 24px}.calc-hero-frame{padding:18px 10px}.calculator-page .calc-hero .calculator-heading{padding:4px 20px 0}.insights-page .calc-hub-grid .intel-tool-card.active{min-height:260px;padding:22px}}
+@media(prefers-reduced-motion:reduce){.insights-page .calc-hub-grid .intel-tool-card.active::before,.insights-page .calc-hub-grid .intel-tool-card.active .tool-link{transition:none;transform:none!important}}
