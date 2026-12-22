@@ -540,7 +540,7 @@ if(document.body.classList.contains('services-page')){
 
   clearInvestmentResults();
   clearValuationResults();
-  selectTool('investment');
+  selectTool(investmentForm?'investment':'valuation');
 })();
 
 function showLeadConfirmation(title,message){const d=document.createElement('dialog');d.className='lead-confirm-dialog';d.innerHTML='<div class="results-confirm-icon">✓</div><h2></h2><p></p><button type="button" class="community-submit">Close</button>';d.querySelector('h2').textContent=title;d.querySelector('p').textContent=message;d.setAttribute('aria-label',title);document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
