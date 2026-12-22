@@ -4728,3 +4728,18 @@ footer .compliance-links { align-items: center; }
 .home-page #insights .insight-grid article>div{flex:1;gap:0}
 .home-page #insights .insight-grid article p{padding-top:18px}
 @media(max-width:860px){.home-page #insights .insight-grid{grid-auto-rows:auto}}
+
+/* Homepage Market Intelligence — approved simplified layout */
+.home-page #insights .insight-intro{align-self:center!important;max-width:none}
+.home-page #insights .insight-intro h2{white-space:normal!important;max-width:100%;margin-bottom:24px!important;line-height:1.12}
+.home-page #insights .home-calculator-tools{margin:0;max-width:100%}
+.home-page #insights .home-calculator-grid{gap:10px}
+.home-page #insights .home-calculator-link{background:#b5a078;color:#040b12;align-items:center;justify-content:center;text-align:center;padding:12px 10px;min-height:48px}
+.home-page #insights .home-calculator-title{font-size:clamp(12px,1vw,15px);font-weight:700}
+.home-page #insights .home-calculator-link:hover,.home-page #insights .home-calculator-link:focus-visible{background:#040b12;color:#fff;border-color:#040b12}
+.home-page #insights .homepage-community-trigger{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:auto!important;max-width:100%!important;min-height:44px!important;height:auto!important;margin:16px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#80663f!important;font-family:inherit;font-size:13px!important;font-weight:500!important;text-transform:none!important;letter-spacing:normal!important;text-align:left;cursor:pointer}
+.home-page #insights .homepage-community-trigger:hover,.home-page #insights .homepage-community-trigger:focus-visible{background:transparent!important;color:#040b12!important;text-decoration:underline}
+.home-page #insights .homepage-community-trigger:focus-visible{outline:2px solid #80663f;outline-offset:3px}
+.home-page #insights .insights-page-link-desktop{margin-top:8px!important}
+@media(max-width:1180px){.home-page #insights .insight-intro{align-self:start!important}.home-page #insights .home-calculator-tools{max-width:590px}}
+@media(max-width:480px){.home-page #insights .home-calculator-grid{grid-template-columns:1fr}.home-page #insights .home-calculator-title{font-size:14px}}
