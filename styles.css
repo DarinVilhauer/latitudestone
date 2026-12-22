@@ -4663,3 +4663,24 @@ footer .compliance-links { align-items: center; }
 .calc-faq summary:focus-visible{outline:2px solid #80663f;outline-offset:3px}
 .calc-faq details>p{margin:0 0 16px;padding-right:20px}
 .calculator-page .calculator-export-bottom>p{font-size:11px!important;font-style:italic;color:#68717a!important;line-height:1.55!important}
+
+/* Calculator signature HERO — scoped to the two resource pages. */
+.calculator-page .site-header:not(.scrolled){background:transparent!important;backdrop-filter:none!important;border-bottom-color:rgba(255,255,255,.18)!important}
+.calculator-page .site-header.scrolled{background:rgba(3,9,15,.96)!important}
+.calculator-page .site-header .header-cta:hover,.calculator-page .site-header .header-cta:focus-visible{background:var(--latitude-brass,#b5a078)!important;color:#05090d!important;border-color:var(--latitude-brass,#b5a078)!important}
+.calculator-page .calc-hero{background-color:#101923;background-image:linear-gradient(180deg,rgba(4,11,18,.70),rgba(4,11,18,.48) 35%,rgba(4,11,18,.80)),var(--calc-hero-image);background-position:center;background-size:cover;background-repeat:no-repeat}
+.calculator-valuation-page{--calc-hero-image:url('assets/hero-building.webp')}
+.calculator-investment-page{--calc-hero-image:url('assets/hero-dallas.webp')}
+.calculator-page .calc-hero .calc-page-wrap{padding-top:118px;padding-bottom:48px}
+.calculator-page .calc-page-intro{text-align:center;margin:0 auto 26px;color:#fff}
+.calculator-page .calc-page-intro .eyebrow{color:#d0bc96!important;letter-spacing:.16em;font-size:12px;margin:0 auto 12px}
+.calculator-page .calc-page-intro h1{font-family:var(--sans);font-weight:500;letter-spacing:-.035em;font-size:clamp(30px,4vw,52px);color:#fff;margin:0 auto 12px;line-height:1.12}
+.calculator-page .calc-page-intro p:not(.eyebrow){color:#f2f4f5;margin:0 auto;font-size:16px;line-height:1.5}
+.calculator-page .calc-hero .investment-calculator{background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.32);border:1px solid #dfe2e4;color:#10151b}
+.calculator-page .calc-hero .calculator-heading{padding:16px 36px;align-items:center;gap:12px}
+.calculator-page .calc-hero .calc-free-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#80663f;margin:0;line-height:1.5;font-weight:600}
+.calculator-page .calc-hero .calculator-reset{align-self:center;color:#80663f;min-height:32px}
+.calculator-page .calc-article-wrap{padding-top:40px}
+.calculator-page .calc-article-wrap .calc-education{margin-top:0}
+@media(max-width:860px){.calculator-page .site-header nav.open{background:#040b12!important}}
+@media(max-width:767px){.calculator-valuation-page{--calc-hero-image:url('assets/hero-building-mobile.webp')}.calculator-investment-page{--calc-hero-image:url('assets/hero-dallas-mobile.webp')}.calculator-page .calc-hero .calc-page-wrap{padding:100px 16px 28px}.calculator-page .calc-page-intro{margin-bottom:20px}.calculator-page .calc-page-intro h1{font-size:clamp(28px,6vw,40px)}.calculator-page .calc-page-intro p:not(.eyebrow){font-size:15px}.calculator-page .calc-hero .calculator-heading{padding:12px 22px}.calculator-page .calc-hero .calc-free-label{font-size:10px}.calculator-page .calc-article-wrap{padding-top:28px}}
