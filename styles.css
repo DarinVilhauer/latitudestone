@@ -4706,3 +4706,19 @@ footer .compliance-links { align-items: center; }
 .insights-page .calc-hub-grid .intel-tool-card.active:focus-visible{outline:3px solid #80663f;outline-offset:4px}
 @media(max-width:767px){.calculator-valuation-page{--calc-hero-image:url('assets/calculator-valuation-mobile.webp');--calc-hero-position:center top}.calculator-investment-page{--calc-hero-image:url('assets/calculator-investment-mobile.webp')}.calculator-page .calc-hero .calc-page-wrap{padding:96px 10px 24px}.calc-hero-frame{padding:18px 10px}.calculator-page .calc-hero .calculator-heading{padding:4px 20px 0}.insights-page .calc-hub-grid .intel-tool-card.active{min-height:260px;padding:22px}}
 @media(prefers-reduced-motion:reduce){.insights-page .calc-hub-grid .intel-tool-card.active::before,.insights-page .calc-hub-grid .intel-tool-card.active .tool-link{transition:none;transform:none!important}}
+
+/* Homepage calculator entry points and Market Intelligence card framing */
+.insights-page .calc-hub-grid #valuation-calculator{--card-position:center top}
+.insights-page .calc-hub-grid #investment-calculator{--card-position:center top}
+.home-page #insights .home-calculator-tools{margin-top:22px;max-width:590px;width:100%}
+.home-page #insights .home-calculator-label{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#80663f!important;margin:0 0 10px;line-height:1.4;font-weight:500}
+.home-page #insights .home-calculator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-page #insights .home-calculator-link{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:15px;border:1px solid #b5a078;color:#10151b;background:transparent;transition:background .2s,color .2s;text-decoration:none}
+.home-page #insights .home-calculator-link svg{width:24px;height:24px;flex:none;color:#80663f}
+.home-page #insights .home-calculator-title{font-size:15px;line-height:1.35;font-weight:500}
+.home-page #insights .home-calculator-action{font-size:12px;line-height:1.4;color:#80663f;margin-top:auto}
+.home-page #insights .home-calculator-link:hover,.home-page #insights .home-calculator-link:focus-visible{background:#b5a078;color:#040b12}
+.home-page #insights .home-calculator-link:hover svg,.home-page #insights .home-calculator-link:hover .home-calculator-action,.home-page #insights .home-calculator-link:focus-visible svg,.home-page #insights .home-calculator-link:focus-visible .home-calculator-action{color:#040b12}
+.home-page #insights .home-calculator-link:focus-visible{outline:2px solid #040b12;outline-offset:3px}
+@media(max-width:480px){.home-page #insights .home-calculator-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.home-page #insights .home-calculator-link{transition:none}}
