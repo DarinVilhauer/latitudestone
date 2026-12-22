@@ -4714,11 +4714,17 @@ footer .compliance-links { align-items: center; }
 .home-page #insights .home-calculator-label{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#80663f!important;margin:0 0 10px;line-height:1.4;font-weight:500}
 .home-page #insights .home-calculator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .home-page #insights .home-calculator-link{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:15px;border:1px solid #b5a078;color:#10151b;background:transparent;transition:background .2s,color .2s;text-decoration:none}
-.home-page #insights .home-calculator-link svg{width:24px;height:24px;flex:none;color:#80663f}
-.home-page #insights .home-calculator-title{font-size:15px;line-height:1.35;font-weight:500}
+.home-page #insights .home-calculator-title{font-size:15px;line-height:1.35;font-weight:700}
 .home-page #insights .home-calculator-action{font-size:12px;line-height:1.4;color:#80663f;margin-top:auto}
 .home-page #insights .home-calculator-link:hover,.home-page #insights .home-calculator-link:focus-visible{background:#b5a078;color:#040b12}
 .home-page #insights .home-calculator-link:hover svg,.home-page #insights .home-calculator-link:hover .home-calculator-action,.home-page #insights .home-calculator-link:focus-visible svg,.home-page #insights .home-calculator-link:focus-visible .home-calculator-action{color:#040b12}
 .home-page #insights .home-calculator-link:focus-visible{outline:2px solid #040b12;outline-offset:3px}
 @media(max-width:480px){.home-page #insights .home-calculator-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.home-page #insights .home-calculator-link{transition:none}}
+
+/* Homepage: compact article cards independent of the calculator column. */
+.home-page #insights .insight-grid{align-self:start;grid-auto-rows:1fr}
+.home-page #insights .insight-grid article{height:auto;min-height:0}
+.home-page #insights .insight-grid article>div{flex:1;gap:0}
+.home-page #insights .insight-grid article p{padding-top:18px}
+@media(max-width:860px){.home-page #insights .insight-grid{grid-auto-rows:auto}}
